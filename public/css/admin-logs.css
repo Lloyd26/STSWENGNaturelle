@@ -1,0 +1,164 @@
+@import url("datatables-override.css");
+
+#logs-wrapper {
+    overflow: auto;
+    padding-top: 1rem;
+    margin-top: -1rem;
+}
+
+#logs-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+#logs-tabs-container {
+    margin-bottom: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: #FFF;
+    border-radius: var(--radius);
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+#logs-tabs-container.scroll-active {
+    box-shadow: 2px 1px 16px rgba(0, 0, 0, 0.15);
+}
+
+#logs-tabs-container .nav {
+    flex-wrap: nowrap;
+    gap: 1rem;
+}
+
+#logs-tabs-container .nav .nav-item {
+    flex: 1 1 0;
+}
+
+#logs-tabs-container .nav .nav-link {
+    color: #888;
+    border-radius: var(--radius);
+    font-weight: 700;
+    padding: calc(var(--radius) / 4) calc(var(--radius) / 2);
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+}
+
+#logs-tabs-container .nav .nav-link.active {
+    background-color: var(--clr-primary-50);
+    color: var(--salon-purple);
+}
+
+#logs-tabs-container .nav .nav-link:hover {
+    color: var(--salon-purple);
+}
+
+#logs-list-container {
+    flex-grow: 1;
+}
+
+#logs-list-container table th {
+    font-size: 0.9em;
+}
+
+#logs-list-container table td {
+    font-size: 0.85em;
+}
+
+#logs-list-container table th, #logs-list-container table td {
+    white-space: nowrap;
+}
+
+.table td .badge {
+    border-radius: var(--radius);
+    padding: 0.25rem 0.5rem;
+    vertical-align: middle;
+    display: inline;
+}
+
+.badge-status-success {
+    background-color: var(--clr-complementary-800);
+    color: #FFF;
+}
+
+.badge-status-fail {
+    background-color: var(--clr-triadic-1-500);
+    color: #FFF;
+}
+
+.badge-usertype-customer {
+    background-color: #F1F1F1;
+    color: #777;
+}
+
+.badge-usertype-admin {
+    background-color: var(--clr-primary-50);
+    color: var(--salon-purple);
+}
+
+.badge-usertype-employee {
+    background-color: var(--clr-triadic-1-50);
+    color: var(--clr-triadic-1-500);
+}
+
+.table td .badge .fa {
+    vertical-align: middle;
+}
+
+@media (max-width: 1400px) {
+    .log-container {
+        font-size: 0.85em;
+    }
+}
+
+@media (max-width: 1200px) {
+
+}
+
+@media (max-width: 992px) {
+    #logs-wrapper {
+        margin-top: 0;
+        padding-top: 0;
+        overflow: visible;
+    }
+
+    #logs-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    #logs-tabs-container {
+        margin-left: -1rem;
+        margin-right: -1rem;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+        border-radius: 0;
+        background-color: #FAFAFA;
+        border-bottom: 1px solid #E6E6E6;
+    }
+
+    #logs-tabs-container .nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    #logs-tabs-container .nav-link {
+        white-space: nowrap;
+        font-size: 1em;
+    }
+
+    #logs-list-container {
+        margin-left: -1rem;
+        margin-right: -1rem;
+    }
+
+    .log-container {
+        padding-left: 0;
+        padding-right: 0;
+        font-size: 1em;
+    }
+}

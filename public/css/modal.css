@@ -1,9 +1,11 @@
 .modal.fade.show .modal-dialog {
-    transition: transform 0.5s cubic-bezier(0.25, 0.75, 0, 1);
+    transition: transform 0.65s cubic-bezier(0.25, 0.75, 0, 1);
+    opacity: 1;
 }
 
 .modal.fade .modal-dialog {
-    transition: transform 0.3s cubic-bezier(0.25, 0.75, 0, 1);
+    transition: transform 0.5s cubic-bezier(0.25, 0.75, 0, 1), opacity 0.3s ease-in-out;
+    opacity: 0;
 }
 
 .fade {
@@ -277,4 +279,198 @@ ul {
 .form-section-header{
     margin-left: .8em;
     font-weight: 600;
+}
+
+/* Security Question Modal Styles */
+#security-question-modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+#security-question-modal .modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 0;
+    width: 90%;
+    max-width: 500px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#security-question-modal .modal-header {
+    padding: 1rem 1.5rem;
+    background-color: var(--salon-purple);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+#security-question-modal .modal-header h4 {
+    margin: 0;
+    font-weight: 600;
+}
+
+#security-question-modal .close {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+#security-question-modal .close:hover {
+    opacity: 0.8;
+}
+
+#security-question-modal .modal-body {
+    padding: 1.5rem;
+}
+
+#security-question-modal .modal-body p {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--clr-primary-600);
+}
+
+#security-question-modal .modal-body input {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+#security-question-modal .modal-footer {
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    border-top: 1px solid #dee2e6;
+}
+
+#security-question-modal .btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+#security-question-modal .btn-primary {
+    background-color: var(--salon-purple);
+    color: white;
+}
+
+#security-question-modal .btn-primary:hover {
+    background-color: var(--clr-primary-200);
+}
+
+#security-question-modal .btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+#security-question-modal .btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+/* Email Input Modal Styles */
+#email-input-modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+#email-input-modal .modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 0;
+    width: 90%;
+    max-width: 500px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#email-input-modal .modal-header {
+    padding: 1rem 1.5rem;
+    background-color: var(--salon-purple);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+#email-input-modal .modal-header h4 {
+    margin: 0;
+    font-weight: 600;
+}
+
+#email-input-modal .close {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+#email-input-modal .close:hover {
+    opacity: 0.8;
+}
+
+#email-input-modal .modal-body {
+    padding: 1.5rem;
+}
+
+#email-input-modal .modal-body p {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--clr-primary-600);
+}
+
+#email-input-modal .modal-body input {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+#email-input-modal .modal-footer {
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    border-top: 1px solid #dee2e6;
+}
+
+#email-input-modal .btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+#email-input-modal .btn-primary {
+    background-color: var(--salon-purple);
+    color: white;
+}
+
+#email-input-modal .btn-primary:hover {
+    background-color: var(--clr-primary-200);
+}
+
+#email-input-modal .btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+#email-input-modal .btn-secondary:hover {
+    background-color: #5a6268;
 }

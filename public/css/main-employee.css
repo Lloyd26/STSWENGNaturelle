@@ -1,0 +1,185 @@
+body {
+    background-color: var(--clr-triadic-1-200);
+}
+
+#main-wrapper > .row {
+    padding: 1rem 1rem 1rem 0;
+}
+
+#main-wrapper > .row > .col-3, #main-wrapper > .row > .col-9 {
+    padding-left: 1rem;
+}
+
+.employee-wrapper {
+    display: flex;
+    flex-direction: column;
+    background-color: #FFF;
+    border-radius: calc(var(--radius) / 2);
+    box-shadow: 2px 1px 16px rgba(0, 0, 0, 0.15);
+    height: calc(100vh - (1rem * 2));
+    overflow: hidden;
+}
+
+.employee-header-container {
+    margin: 3rem 2rem 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.employee-header {
+    font-size: 3em;
+    font-weight: 800;
+    color: var(--clr-triadic-1-500);
+    margin: 0;
+}
+
+.employee-header-container:has(> .employee-header-btn) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.employee-header-btn {
+
+}
+
+.employee-container {
+    flex-grow: 1;
+    border-radius: var(--radius);
+    overflow: auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-bottom: 2rem;
+}
+
+.employee-responsive-controls-container {
+    display: none;
+}
+
+.employee-list-btn-edit, .employee-list-btn-delete, .employee-list-btn-password{
+    border: 1px solid;
+    border-radius: var(--radius);
+    padding: 0.5rem 2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+}
+
+.employee-list-btn-edit {
+    color: #888;
+    border-color: #CCC;
+}
+
+.employee-list-btn-delete {
+    color: var(--clr-triadic-1-300);
+    border-color: var(--clr-triadic-1-100);
+}
+
+.employee-list-btn-password {
+    color: var(--clr-analogous-1-300);
+    border-color: var(--clr-analogous-1-300);
+}
+
+.employee-list-btn-edit:hover, .employee-list-btn-edit:active {
+    color: #FFF !important;
+    background-color: #888 !important;
+    border-color: #888 !important;
+}
+
+.employee-list-btn-delete:hover, .employee-list-btn-delete:active {
+    color: #FFF !important;
+    background-color: var(--clr-triadic-1-300) !important;
+    border-color: var(--clr-triadic-1-300) !important;
+}
+
+.employee-list-btn-password:hover, .employee-list-btn-password:active {
+    color: #FFF !important;
+    background-color: var(--clr-analogous-1-300) !important;
+    border-color: var(--clr-analogous-1-300) !important;
+}
+
+
+@media (max-width: 992px) {
+    #main-wrapper > .row {
+        padding: 0;
+    }
+
+    #main-wrapper > .row > .col-3, #main-wrapper > .row > .col-9 {
+        padding-left: 0;
+    }
+
+    #main-wrapper > .row > * {
+        width: 100%;
+    }
+
+    .employee-wrapper {
+        padding-left: 0;
+        padding-right: 0;
+        background-color: #FFF;
+        padding-bottom: 5rem;
+        height: auto;
+        border-radius: 0;
+        overflow: visible;
+    }
+
+    .employee-header-wrapper {
+        border-bottom: 2px solid var(--clr-primary-50);
+    }
+
+    .employee-header-container {
+        margin: 1rem;
+        padding: 2rem 1.5rem;
+        background-color: var(--clr-triadic-1-50);
+        border-radius: var(--radius);
+        display: block;
+    }
+
+    .employee-header {
+        font-size: 2em;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .employee-header-container:has(.employee-header-btn) {
+        display: block;
+    }
+    
+    .employee-header-container > .employee-header-btn {
+        display: none;
+    }
+
+    .employee-container {
+        margin-left: 0;
+        margin-right: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    .employee-responsive-controls-container {
+        display: flex;
+        justify-content: center;
+        padding: 1rem;
+        background-color: #FAFAFA;
+        border-bottom: 1px solid #E6E6E6;
+        position: sticky;
+        top: 0;
+    }
+
+    .employee-responsive-controls-container > .employee-header-btn {
+        font-size: 1em !important;
+    }
+
+    .employee-wrapper {
+        padding-bottom: 5rem;
+    }
+
+    .employee-list-btn-edit, .employee-list-btn-delete, .employee-list-btn-password {
+        padding: 0.5rem 1.25rem;
+        font-size: 0.85em;
+    }
+}

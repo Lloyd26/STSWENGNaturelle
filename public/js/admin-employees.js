@@ -60,10 +60,36 @@ function onBtnPasswordClick(e) {
     })
 }
 
+function filterEmployee(filter) {
+    filter = filter.toUpperCase();
+
+    let admin_employees_containers = document.getElementsByClassName("admin-employees-container");
+    Array.from(admin_employees_containers).forEach(a_e_c => {
+        if (a_e_c.querySelector(".employee-name").textContent.toUpperCase().indexOf(filter) > -1) {
+            a_e_c.style.display = "";
+        } else {
+            a_e_c.style.display = "none";
+        }
+    });
+}
+
 document.addEventListener("DOMContentLoaded", function() {
     showEmployees(EMPLOYEE_GET_URL, EMPLOYEES_WRAPPER);
 
-    document.getElementById("input-employee-search").addEventListener("keyup", function() {
+    let input_employee_search = document.getElementById("input-employee-search");
+    let input_employee_search_mobile = document.getElementById("input-employee-search-mobile");
+
+    input_employee_search.addEventListener("input", function(e) {
+        input_employee_search_mobile.value = e.target.value;
+        filterEmployee(e.target.value);
+    })
+
+    input_employee_search_mobile.addEventListener("input", function(e) {
+        input_employee_search.value = e.target.value;
+        filterEmployee(e.target.value);
+    });
+
+    /*document.getElementById("input-employee-search").addEventListener("keyup", function() {
         let filter = this.value.toUpperCase();
 
         let admin_employees_containers = document.getElementsByClassName("admin-employees-container");
@@ -74,7 +100,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 a_e_c.style.display = "none";
             }
         });
-    });
+    });*/
 
     document.querySelectorAll(".btn-employee-edit").forEach(btn_edit => {
         btn_edit.addEventListener("click", onBtnEditClick);
@@ -148,10 +174,13 @@ document.addEventListener("DOMContentLoaded", function() {
             btn_add_icon.classList.add("fa", "fa-plus");
 
             let employee_add_modal = document.querySelector("#modal-employee-add");
-            bootstrap.Modal.getInstance(employee_add_modal).hide();
+
             btn_add.disabled = false;
 
-            if (res.status === 403) {
+            if (res.status === 400) {
+                showError(res.responseJSON.error, error_container);
+            } else if (res.status === 403) {
+                bootstrap.Modal.getInstance(employee_add_modal).hide();
                 snackbar({
                     type: "error",
                     text: "Error: You are not logged in as an admin.",
@@ -162,6 +191,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     }
                 });
             } else {
+                bootstrap.Modal.getInstance(employee_add_modal).hide();
                 snackbar({
                     type: "error",
                     text: "Error: Something went wrong while adding an employee.",
@@ -238,11 +268,13 @@ document.addEventListener("DOMContentLoaded", function() {
             btn_edit_icon.classList.add("fa", "fa-edit");
 
             let employee_edit_modal = document.querySelector("#modal-employee-edit");
-            bootstrap.Modal.getInstance(employee_edit_modal).hide();
 
             btn_edit.disabled = false;
 
-            if (res.status === 403) {
+            if (res.status === 400) {
+                showError(res.responseJSON.error, error_container);
+            } else if (res.status === 403) {
+                bootstrap.Modal.getInstance(employee_edit_modal).hide();
                 snackbar({
                     type: "error",
                     text: "Error: You are not logged in as an admin.",
@@ -253,6 +285,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     }
                 });
             } else {
+                bootstrap.Modal.getInstance(employee_edit_modal).hide();
                 snackbar({
                     type: "error",
                     text: "Error: Something went wrong while editing the employee.",
